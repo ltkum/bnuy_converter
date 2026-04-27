@@ -1,3 +1,4 @@
+from sympy import true
 import yaml
 import argparse
 import json
@@ -37,10 +38,19 @@ if __name__ == "__main__":
         print(e)
 
     yaml_data = {}
-    yaml_data['eq'] = convert_starting_equipment(
+    # Step 1 : name, description, etc
+    yaml_data['goal_name'] = json_data["vt.custom.name"] if json_data.get(
+        "vt.custom.name", None) else args.input.replace('.json', '')
+    yaml_data['customizer'] = True
+    yaml_data['description'] = json_data["vt.custom.notes"] if json_data.get(
+        "vt.custom.notes", None) else "Default Description"
+    # Step 2 : settings
+    yaml_data['settings'] = {}
+    yaml_data['settings']['eq'] = convert_starting_equipment(
         json_data.get('vt.custom.equipment', None))
 
-    yaml_data['item'] = convert_item_pool(
+    yaml_data['settings']['custom'] = {}
+    yaml_data['settings']['custom']['item'] = convert_item_pool(
         json_data.get('vt.custom.items', None))
     with open(args.output, 'w') as yaml_file:
         yaml.dump(yaml_data, yaml_file)
