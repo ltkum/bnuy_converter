@@ -2,6 +2,7 @@ import yaml
 import argparse
 import json
 from utils.handle_starting_equipment import convert_starting_equipment
+from utils.handle_item_pools import convert_item_pool
 
 parser = argparse.ArgumentParser(
     prog="Bnuy Convert",
@@ -39,7 +40,7 @@ if __name__ == "__main__":
     yaml_data['eq'] = convert_starting_equipment(
         json_data.get('vt.custom.equipment', None))
 
-    print(yaml_data)
-
+    yaml_data['item'] = convert_item_pool(
+        json_data.get('vt.custom.items', None))
     with open(args.output, 'w') as yaml_file:
         yaml.dump(yaml_data, yaml_file)
