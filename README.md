@@ -8,6 +8,8 @@ The goal of this project is to provide a simple script which converts a JSON ALT
 
 Python, I guess
 
+You will also need pyYaml. If you're planning on using pipenv, the pipfile is already provided.
+
 ## How to use
 
 On Linux
@@ -17,7 +19,7 @@ python3 conversion.py -i path/to/file.json -o another/path/to/file.yaml
 
 On Windows (I suppose, I have not tried it on windows :3)
 
-```
+```shell
 python3.exe conversion.py -i path/to/file.json -o another/path/to/file.yaml
 ```
 
