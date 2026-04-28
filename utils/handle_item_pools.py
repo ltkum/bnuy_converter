@@ -1,10 +1,12 @@
-def convert_item_pool(item_pool):
-    data = {'count': {}}
-    if not (item_pool):
-        data["count"] = DEFAULT_ITEMS
-    else:
-        data["count"] = item_pool
-    return data
+def handle_item_pools(source, target):
+    if not target.get("custom"):
+        target["custom"] = {}
+    items = {
+        "count":
+        source["vt.custom.items"]
+        if source.get("vt.custom.items", None) else DEFAULT_ITEMS
+    }
+    target["custom"]["items"] = items
 
 
 # I mean, I like to have explicit elements

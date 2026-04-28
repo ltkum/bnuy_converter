@@ -2,7 +2,7 @@
 
 ## Goal of the project
 
-The goal of this project is to provide a simple script which converts a JSON preset made through manual customization with https://alttpr.com/en/customizer, to its YAML equivalent for storage in a preset lists.
+The goal of this project is to provide a simple script which converts a JSON ALTTPR preset made through manual customization with https://alttpr.com/en/customizer, to its YAML equivalent for storage in a preset list.
 
 ## Requirements
 
@@ -15,7 +15,7 @@ On Linux
 python3 conversion.py -i path/to/file.json -o another/path/to/file.yaml
 ```
 
-On Windows
+On Windows (I suppose, I have not tried it on windows :3)
 
 ```
 python3.exe conversion.py -i path/to/file.json -o another/path/to/file.yaml

@@ -1,7 +1,3 @@
-# Two situations :
-# 1. item is a boolean
-# 2. item is a number
-
 from enum import Enum
 
 # items which simply adds up
@@ -26,21 +22,21 @@ state_items = [
 ]
 
 
-def convert_starting_equipment(custom_equipment: dict | None):
-    data: list[str] = []
-    if not custom_equipment:
-        data = ["BossHeartContainer" for x in range(3)]
-        return data
-    for key, value in custom_equipment.items():
-        # if the value is 0 or false, we do not start with the item
-        if value:
-            if key in state_items:
-                data.extend(convert_state(key, value))
-            elif key in numerated_items:
-                data.extend([key for x in range(value)])
-            else:
-                data.append(key)
-    return data
+def handle_starting_equipment(source, target):
+    eq = []
+    if not source.get("vt.custom.equipment", None):
+        eq = ["BossHeartContainer" for x in range(3)]
+    else:
+        for key, value in source["vt.custom.equipment"].items():
+            # if the value is 0 or false, we do not start with the item
+            if value:
+                if key in state_items:
+                    eq.extend(convert_state(key, value))
+                elif key in numerated_items:
+                    eq.extend([key for x in range(value)])
+                else:
+                    eq.append(key)
+    target["eq"] = eq
 
 
 def convert_state(key: str, value: int):

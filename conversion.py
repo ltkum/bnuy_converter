@@ -1,9 +1,13 @@
-from sympy import true
 import yaml
 import argparse
 import json
-from utils.handle_starting_equipment import convert_starting_equipment
-from utils.handle_item_pools import convert_item_pool
+from utils.handle_starting_equipment import handle_starting_equipment
+from utils.handle_item_pools import handle_item_pools
+from utils.handle_randomizer_args import handle_randomizer_params
+from utils.handle_drops import handle_prizes
+from utils.handle_glitches import handle_glitches
+from utils.handle_plando import handle_locations
+from utils.handle_custom_settings import handle_custom_settings
 
 parser = argparse.ArgumentParser(
     prog="Bnuy Convert",
@@ -30,27 +34,36 @@ if __name__ == "__main__":
             print(
                 'Missing Argument : output file. Use the -o option to specify the path where your file should be written to'
             )
-    json_data = {}
+    source_data = {}
     try:
         with open(args.input, 'r') as json_file:
-            json_data = json.load(json_file)
+            source_data = json.load(json_file)
     except Exception as e:
         print(e)
 
     yaml_data = {}
-    # Step 1 : name, description, etc
-    yaml_data['goal_name'] = json_data["vt.custom.name"] if json_data.get(
-        "vt.custom.name", None) else args.input.replace('.json', '')
     yaml_data['customizer'] = True
-    yaml_data['description'] = json_data["vt.custom.notes"] if json_data.get(
-        "vt.custom.notes", None) else "Default Description"
-    # Step 2 : settings
-    yaml_data['settings'] = {}
-    yaml_data['settings']['eq'] = convert_starting_equipment(
-        json_data.get('vt.custom.equipment', None))
+    yaml_data['randomizer'] = 'alttpr'
 
-    yaml_data['settings']['custom'] = {}
-    yaml_data['settings']['custom']['item'] = convert_item_pool(
-        json_data.get('vt.custom.items', None))
+    settings = {}
+    settings["custom"] = {}
+
+    handle_randomizer_params(source_data, settings)
+    handle_prizes(source_data, settings)
+    handle_starting_equipment(source_data, settings)
+    handle_item_pools(source_data, settings)
+    handle_glitches(source_data, settings)
+    handle_locations(source_data, settings)
+    handle_custom_settings(source_data, settings)
+
+    settings['name'] = source_data["vt.custom.name"] if source_data.get(
+        "vt.custom.name", None) else args.input.replace('.json', '')
+    settings['notes'] = source_data["vt.custom.notes"] if source_data.get(
+        "vt.custom.notes", None) else "Default Description"
+    settings['custom']["allow_quickswap"] = True
+    settings["lang"] = "en"
+    settings["tournament"] = False
+
+    yaml_data["settings"] = settings
     with open(args.output, 'w') as yaml_file:
         yaml.dump(yaml_data, yaml_file)
