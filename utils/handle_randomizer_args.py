@@ -31,23 +31,23 @@ def handle_crystals_requirements(
         source, target):  # target here is in settings.crystals
     crystals = {}
     for key, value in DEFAULT_CRYSTAL_HANDLING.items():
-        crystals[key] = source[f"""randomizer.${key}_open"""] if source.get(
-            f"""randomizer.${key}_open""", None) else value
+        crystals[key] = source[f"""randomizer.{key}_open"""] if source.get(
+            f"""randomizer.{key}_open""", None) else value
     target['crystals'] = crystals
 
 
 def handle_enemizer_params(source, target):
     enemizer = {}
     for key, value in DEFAULT_ENEMIZER_HANDLING.items():
-        enemizer[key] = source[f"""randomizer.${key}"""] if source.get(
-            f"""randomizer.${key}""", None) else value
+        enemizer[key] = source[f"""randomizer.{key}"""] if source.get(
+            f"""randomizer.{key}""", None) else value
     target['enemizer'] = enemizer
 
 
 def handle_generic(source, target):
     for key, value in DEFAULTS_GENERIC.items():
-        target[key] = source[f"""randomizer.${key}"""] if source.get(
-            f"""randomizer.${key}""", None) else value
+        target[key] = source[f"""randomizer.{key}"""] if source.get(
+            f"""randomizer.{key}""", None) else value
 
 
 def handle_glitches_requirement(source, target):
@@ -58,8 +58,8 @@ def handle_glitches_requirement(source, target):
 def handle_item_params(source, target):
     item = {}
     for key, value in DEFAULT_ITEM_HANDLING.items():
-        item[key] = source[f"""randomizer.item_${key}"""] if source.get(
-            f"""randomizer.item_${key}""", None) else value
+        item[key] = source[f"""randomizer.item_{key}"""] if source.get(
+            f"""randomizer.item_{key}""", None) else value
     target["item"] = item
 
 

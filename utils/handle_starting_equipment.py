@@ -8,7 +8,6 @@ numerated_items = [
     "ProgressiveBow",
     "ProgressiveGlove",
     "BossHeartContainer",
-    "Rupees",
 ]
 
 #items which have a special state
@@ -34,9 +33,32 @@ def handle_starting_equipment(source, target):
                     eq.extend(convert_state(key, value))
                 elif key in numerated_items:
                     eq.extend([key for x in range(value)])
+                elif key == "Rupees":
+                    convert_rupees(value, eq)
                 else:
                     eq.append(key)
     target["eq"] = eq
+
+
+rupees_conversion = [["OneRupee"], ["FiveRupees", "FiveRupees"],
+                     ["OneHundredRupees"],
+                     [
+                         "OneHundredRupees", "ThreeHundredRupees",
+                         "ThreeHundredRupees", "ThreeHundredRupees"
+                     ]]
+
+
+def convert_rupees(rupee_number: str, starting_equipment: list):
+
+    rupees = list(rupee_number)
+    rupees.reverse()
+    for idx, x, in enumerate(rupees):
+        try:
+            for rup in range(int(x)):
+                starting_equipment.extend(rupees_conversion[idx])
+        except Exception as e:
+            print(f"""rupees value is not a number. received {rupee_number}""")
+            raise e
 
 
 def convert_state(key: str, value: int):

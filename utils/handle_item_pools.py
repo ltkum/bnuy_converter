@@ -6,7 +6,7 @@ def handle_item_pools(source, target):
         source["vt.custom.items"]
         if source.get("vt.custom.items", None) else DEFAULT_ITEMS
     }
-    target["custom"]["items"] = items
+    target["custom"]["item"] = items
 
 
 # I mean, I like to have explicit elements
